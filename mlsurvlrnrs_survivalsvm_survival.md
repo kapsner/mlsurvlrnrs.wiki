@@ -248,12 +248,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id  gamma.mu gpUtility acqOptimum inBounds Elapsed     Score metric_optim_mean errorMessage       type
-#> 1:     0          1 0.1000000        NA      FALSE     TRUE  38.024 0.4623258         0.4623258           NA regression
-#> 2:     0          2 0.3000000        NA      FALSE     TRUE  37.118 0.4623148         0.4623148           NA regression
-#> 3:     0          3 0.5000000        NA      FALSE     TRUE  37.735 0.4623802         0.4623802           NA regression
-#> 4:     0          4 0.7000000        NA      FALSE     TRUE  36.974 0.4624015         0.4624015           NA regression
-#> 5:     0          5 0.9000000        NA      FALSE     TRUE  19.240 0.4622547         0.4622547           NA regression
-#> 6:     1          6 0.6773104 0.8636807       TRUE     TRUE  34.554 0.4624132         0.4624132           NA regression
+#> 1:     0          1 0.1000000        NA      FALSE     TRUE  40.440 0.4623258         0.4623258           NA regression
+#> 2:     0          2 0.3000000        NA      FALSE     TRUE  39.864 0.4623148         0.4623148           NA regression
+#> 3:     0          3 0.5000000        NA      FALSE     TRUE  38.403 0.4623802         0.4623802           NA regression
+#> 4:     0          4 0.7000000        NA      FALSE     TRUE  40.111 0.4624015         0.4624015           NA regression
+#> 5:     0          5 0.9000000        NA      FALSE     TRUE  21.107 0.4622547         0.4622547           NA regression
+#> 6:     1          6 0.6773104 0.8636807       TRUE     TRUE  34.804 0.4624132         0.4624132           NA regression
 #>    opt.meth     kernel maxiter
 #> 1: quadprog rbf_kernel       5
 #> 2: quadprog rbf_kernel       5

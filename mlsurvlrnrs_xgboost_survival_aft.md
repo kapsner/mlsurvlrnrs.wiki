@@ -215,7 +215,6 @@ tuner$set_data(
 
 tuner_results_grid <- tuner$execute(k = 3)
 #> 
-#> Parameter settings [=================>------------------------------------------------------------------------] 2/10 ( 20%)
 #> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
 #> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
 #> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
@@ -272,12 +271,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id subsample colsample_bytree min_child_weight learning_rate max_depth gpUtility acqOptimum inBounds Elapsed
-#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   3.601
-#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   3.745
-#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   3.703
-#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   3.730
-#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   2.736
-#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   2.760
+#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   3.529
+#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   3.751
+#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   3.636
+#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   3.678
+#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   2.750
+#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   2.826
 #>        Score metric_optim_mean  nrounds errorMessage    objective eval_metric
 #> 1: -4.386380          4.386380 24.33333           NA survival:aft aft-nloglik
 #> 2: -4.383344          4.383344 47.33333           NA survival:aft aft-nloglik
@@ -381,6 +380,7 @@ validator_results <- validator$execute()
 #> CV fold: Fold3
 #> CV progress [==================================================================================================] 3/3 (100%)
 #>                                                                                                                             
+#> Parameter settings [==========================>---------------------------------------------------------------] 3/10 ( 30%)
 #> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
 #> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
 #> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)

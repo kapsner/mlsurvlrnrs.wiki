@@ -24,9 +24,11 @@
             Search</a>
         -   <a href="#inner-bayesian-optimization"
             id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
+    -   <a href="#comparison-with-cox-proportional-hazards-regression"
+        id="toc-comparison-with-cox-proportional-hazards-regression">Comparison
+        with Cox Proportional Hazards Regression</a>
+        -   <a href="#test-fold-equality" id="toc-test-fold-equality">Test Fold
+            Equality</a>
         -   <a href="#predict-outcome-in-holdout-test-dataset"
             id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
             Holdout Test Dataset</a>
@@ -211,12 +213,12 @@ tuner_results_grid <- tuner$execute(k = 3)
 #> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
 head(tuner_results_grid)
 #>    setting_id metric_optim_mean     lambda alpha
-#> 1:          1         0.6640539 0.03061261  0.70
-#> 2:          2         0.6641914 0.02867899  0.90
-#> 3:          3         0.6641417 0.03296742  0.65
-#> 4:          4         0.6650692 0.21428824  0.10
-#> 5:          5         0.6645893 0.06295032  0.45
-#> 6:          6         0.6655937 0.39050292  0.05
+#> 1:          1         0.6659540 0.04376071  0.70
+#> 2:          2         0.6656196 0.03403611  0.90
+#> 3:          3         0.6658427 0.04712692  0.65
+#> 4:          4         0.6693432 0.27911190  0.10
+#> 5:          5         0.6665039 0.06202487  0.45
+#> 6:          6         0.6699174 0.46344720  0.05
 ```
 
 ### Bayesian Optimization
@@ -248,12 +250,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id alpha gpUtility acqOptimum inBounds Elapsed     Score metric_optim_mean     lambda errorMessage
-#> 1:     0          1  0.70        NA      FALSE     TRUE   1.242 0.6640539         0.6640539 0.03061261           NA
-#> 2:     0          2  0.90        NA      FALSE     TRUE   1.254 0.6641914         0.6641914 0.02867899           NA
-#> 3:     0          3  0.65        NA      FALSE     TRUE   1.236 0.6641417         0.6641417 0.03296742           NA
-#> 4:     0          4  0.10        NA      FALSE     TRUE   1.316 0.6650692         0.6650692 0.21428824           NA
-#> 5:     0          5  0.45        NA      FALSE     TRUE   0.348 0.6645893         0.6645893 0.06295032           NA
-#> 6:     0          6  0.05        NA      FALSE     TRUE   0.424 0.6655937         0.6655937 0.39050292           NA
+#> 1:     0          1  0.70        NA      FALSE     TRUE   1.402 0.6659540         0.6659540 0.04376071           NA
+#> 2:     0          2  0.90        NA      FALSE     TRUE   1.461 0.6656196         0.6656196 0.03403611           NA
+#> 3:     0          3  0.65        NA      FALSE     TRUE   1.396 0.6658427         0.6658427 0.04712692           NA
+#> 4:     0          4  0.10        NA      FALSE     TRUE   1.500 0.6693432         0.6693432 0.27911190           NA
+#> 5:     0          5  0.45        NA      FALSE     TRUE   0.398 0.6665039         0.6665039 0.06202487           NA
+#> 6:     0          6  0.05        NA      FALSE     TRUE   0.515 0.6699174         0.6699174 0.46344720           NA
 ```
 
 ## k-Fold Cross Validation
@@ -286,10 +288,10 @@ validator_results <- validator$execute()
 #> 
 #> CV fold: Fold3
 head(validator_results)
-#>     fold performance        alpha    lambda
-#> 1: Fold1   0.6473122 0.0009792652 0.3923057
-#> 2: Fold2   0.6786452 0.0009792652 0.3923057
-#> 3: Fold3   0.6729136 0.0009792652 0.3923057
+#>     fold performance      alpha   lambda
+#> 1: Fold1   0.6365530 0.01159355 1.143746
+#> 2: Fold2   0.6977909 0.01159355 1.143746
+#> 3: Fold3   0.6763600 0.01159355 1.143746
 ```
 
 ## Nested Cross Validation
@@ -360,9 +362,9 @@ validator_results <- validator$execute()
 #> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
 head(validator_results)
 #>     fold performance    lambda alpha
-#> 1: Fold1   0.6505175 1.1814283  0.05
-#> 2: Fold2   0.6727115 0.3817468  0.05
-#> 3: Fold3   0.6702956 1.4872253  0.05
+#> 1: Fold1   0.6367132 1.4497585  0.05
+#> 2: Fold2   0.6980478 0.4100988  0.05
+#> 3: Fold3   0.6515782 0.1281283  0.50
 ```
 
 ### Inner Bayesian Optimization
@@ -412,19 +414,70 @@ validator_results <- validator$execute()
 #>                                                                                                                             
 #> Registering parallel backend using 4 cores.
 head(validator_results)
-#>     fold performance alpha    lambda
-#> 1: Fold1   0.6479132  0.00 0.5638653
-#> 2: Fold2   0.6600107  0.25 0.2558927
-#> 3: Fold3   0.6761701  0.10 0.4670104
+#>     fold performance     alpha    lambda
+#> 1: Fold1   0.6308486 0.0000000 0.7593949
+#> 2: Fold2   0.6870986 0.1500000 0.3465833
+#> 3: Fold3   0.6738751 0.0368765 0.5688752
 ```
 
-## Holdout Test Dataset Performance
+## Comparison with Cox Proportional Hazards Regression
+
+See
+<https://github.com/kapsner/mlsurvlrnrs/blob/main/R/learner_surv_coxph_cox.R>
+for implementation details.
+
+``` r
+validator_coxph <- mlexperiments::MLCrossValidation$new(
+  learner = LearnerSurvCoxPHCox$new(),
+  fold_list = fold_list,
+  ncores = ncores,
+  seed = seed
+)
+validator_coxph$performance_metric <- performance_metric
+validator_coxph$performance_metric_args <- performance_metric_args
+validator_coxph$return_models <- TRUE
+validator_coxph$set_data(
+  x = train_x,
+  y = train_y
+)
+validator_coxph_results <- validator_coxph$execute()
+#> 
+#> CV fold: Fold1
+#> Parameter 'ncores' is ignored for learner 'LearnerSurvCoxPHCox'.
+#> 
+#> CV fold: Fold2
+#> Parameter 'ncores' is ignored for learner 'LearnerSurvCoxPHCox'.
+#> 
+#> CV fold: Fold3
+#> Parameter 'ncores' is ignored for learner 'LearnerSurvCoxPHCox'.
+head(validator_coxph_results)
+#>     fold performance
+#> 1: Fold1   0.6251442
+#> 2: Fold2   0.6932314
+#> 3: Fold3   0.6611148
+```
+
+### Test Fold Equality
+
+``` r
+mlexperiments::validate_fold_equality(
+  experiments = list(validator, validator_coxph)
+)
+#> 
+#> Testing for identical folds in 1 and 2.
+#> 
+#> Testing for identical folds in 2 and 1.
+```
 
 ### Predict Outcome in Holdout Test Dataset
 
 ``` r
 preds_glmnet <- mlexperiments::predictions(
   object = validator,
+  newdata = test_x
+)
+preds_coxph <- mlexperiments::predictions(
+  object = validator_coxph,
   newdata = test_x
 )
 ```
@@ -439,7 +492,20 @@ perf_glmnet <- mlexperiments::performance(
 )
 perf_glmnet
 #>    model performance
-#> 1: Fold1   0.6433277
-#> 2: Fold2   0.6486297
-#> 3: Fold3   0.6404429
+#> 1: Fold1   0.6385214
+#> 2: Fold2   0.6514321
+#> 3: Fold3   0.6496842
+```
+
+``` r
+perf_coxph <- mlexperiments::performance(
+  object = validator_coxph,
+  prediction_results = preds_coxph,
+  y_ground_truth = test_y
+)
+perf_coxph
+#>    model performance
+#> 1: Fold1   0.6259286
+#> 2: Fold2   0.6413419
+#> 3: Fold3   0.6368530
 ```

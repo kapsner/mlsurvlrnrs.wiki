@@ -256,12 +256,12 @@ tuner_results_bayesian <- tuner$execute(k = 3)
 #> Registering parallel backend using 4 cores.
 head(tuner_results_bayesian)
 #>    Epoch setting_id num.trees mtry min.node.size max.depth sample.fraction gpUtility acqOptimum inBounds Elapsed     Score
-#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE   6.995 0.6647733
-#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE   7.444 0.6640823
-#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE   7.318 0.6648997
-#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE  11.644 0.6600090
-#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE   5.337 0.6592788
-#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE  17.934 0.6601643
+#> 1:     0          1       500    2             9         5             0.5        NA      FALSE     TRUE  13.289 0.6647733
+#> 2:     0          2       500    2             5         5             0.8        NA      FALSE     TRUE  14.816 0.6640823
+#> 3:     0          3       500    4             9         9             0.5        NA      FALSE     TRUE  13.324 0.6648997
+#> 4:     0          4      1000    2             9         1             0.5        NA      FALSE     TRUE  21.408 0.6600090
+#> 5:     0          5       500    2             9         1             0.8        NA      FALSE     TRUE  10.283 0.6592788
+#> 6:     0          6      1000    6             1         9             0.5        NA      FALSE     TRUE  31.535 0.6601643
 #>    metric_optim_mean errorMessage
 #> 1:         0.6647733           NA
 #> 2:         0.6640823           NA
