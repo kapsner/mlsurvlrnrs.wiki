@@ -1,38 +1,24 @@
--   <a href="#preprocessing" id="toc-preprocessing">Preprocessing</a>
-    -   <a href="#import-and-prepare-data"
-        id="toc-import-and-prepare-data">Import and Prepare Data</a>
-    -   <a href="#general-configurarions"
-        id="toc-general-configurarions">General Configurarions</a>
-    -   <a href="#generate-training--and-test-data"
-        id="toc-generate-training--and-test-data">Generate Training- and Test
-        Data</a>
-    -   <a href="#generate-training-data-folds"
-        id="toc-generate-training-data-folds">Generate Training Data Folds</a>
--   <a href="#experiments" id="toc-experiments">Experiments</a>
-    -   <a href="#prepare-experiments" id="toc-prepare-experiments">Prepare
-        Experiments</a>
-    -   <a href="#hyperparameter-tuning"
-        id="toc-hyperparameter-tuning">Hyperparameter Tuning</a>
-        -   <a href="#grid-search" id="toc-grid-search">Grid Search</a>
-        -   <a href="#bayesian-optimization" id="toc-bayesian-optimization">Bayesian
-            Optimization</a>
-    -   <a href="#k-fold-cross-validation"
-        id="toc-k-fold-cross-validation">k-Fold Cross Validation</a>
-    -   <a href="#nested-cross-validation"
-        id="toc-nested-cross-validation">Nested Cross Validation</a>
-        -   <a href="#inner-grid-search" id="toc-inner-grid-search">Inner Grid
-            Search</a>
-        -   <a href="#inner-bayesian-optimization"
-            id="toc-inner-bayesian-optimization">Inner Bayesian Optimization</a>
-    -   <a href="#holdout-test-dataset-performance"
-        id="toc-holdout-test-dataset-performance">Holdout Test Dataset
-        Performance</a>
-        -   <a href="#predict-outcome-in-holdout-test-dataset"
-            id="toc-predict-outcome-in-holdout-test-dataset">Predict Outcome in
-            Holdout Test Dataset</a>
-        -   <a href="#evaluate-performance-on-holdout-test-dataset"
-            id="toc-evaluate-performance-on-holdout-test-dataset">Evaluate
-            Performance on Holdout Test Dataset</a>
+- [Preprocessing](#preprocessing)
+  - [Import and Prepare Data](#import-and-prepare-data)
+  - [General Configurations](#general-configurations)
+  - [Generate Training- and Test
+    Data](#generate-training--and-test-data)
+  - [Generate Training Data Folds](#generate-training-data-folds)
+- [Experiments](#experiments)
+  - [Prepare Experiments](#prepare-experiments)
+  - [Hyperparameter Tuning](#hyperparameter-tuning)
+    - [Grid Search](#grid-search)
+    - [Bayesian Optimization](#bayesian-optimization)
+  - [k-Fold Cross Validation](#k-fold-cross-validation)
+  - [Nested Cross Validation](#nested-cross-validation)
+    - [Inner Grid Search](#inner-grid-search)
+    - [Inner Bayesian Optimization](#inner-bayesian-optimization)
+  - [Holdout Test Dataset
+    Performance](#holdout-test-dataset-performance)
+    - [Predict Outcome in Holdout Test
+      Dataset](#predict-outcome-in-holdout-test-dataset)
+    - [Evaluate Performance on Holdout Test
+      Dataset](#evaluate-performance-on-holdout-test-dataset)
 
 ``` r
 library(mlexperiments)
@@ -57,7 +43,7 @@ surv_cols <- c("status", "time", "rx")
 feature_cols <- colnames(dataset)[3:(ncol(dataset) - 1)]
 ```
 
-## General Configurarions
+## General Configurations
 
 ``` r
 seed <- 123
@@ -215,28 +201,18 @@ tuner$set_data(
 
 tuner_results_grid <- tuner$execute(k = 3)
 #> 
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [==============================================================================================================>----------------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================================================================>--------------] 9/10 ( 90%)
+#> Parameter settings [==========================================================================================================================================] 10/10 (100%)                                                                                                                                                                             
+
 head(tuner_results_grid)
-#>    setting_id metric_optim_mean nrounds subsample colsample_bytree min_child_weight learning_rate max_depth    objective
-#> 1:          1          4.858754      23       0.6              0.8                5           0.2         1 survival:cox
-#> 2:          2          4.872686      11       1.0              0.8                5           0.1         5 survival:cox
-#> 3:          3          4.852268      50       0.8              0.8                5           0.1         1 survival:cox
-#> 4:          4          4.872456      10       0.6              0.8                5           0.2         5 survival:cox
-#> 5:          5          4.877180       9       1.0              0.8                1           0.1         5 survival:cox
-#> 6:          6          4.867856      13       0.8              0.8                5           0.1         5 survival:cox
-#>    eval_metric
-#> 1: cox-nloglik
-#> 2: cox-nloglik
-#> 3: cox-nloglik
-#> 4: cox-nloglik
-#> 5: cox-nloglik
-#> 6: cox-nloglik
+#>    setting_id metric_optim_mean nrounds subsample colsample_bytree min_child_weight learning_rate max_depth    objective eval_metric
+#> 1:          1          4.866125      26       0.6              0.8                5           0.2         1 survival:cox cox-nloglik
+#> 2:          2          4.896370      14       1.0              0.8                5           0.1         5 survival:cox cox-nloglik
+#> 3:          3          4.860956      72       0.8              0.8                5           0.1         1 survival:cox cox-nloglik
+#> 4:          4          4.867604       6       0.6              0.8                5           0.2         5 survival:cox cox-nloglik
+#> 5:          5          4.893917      14       1.0              0.8                1           0.1         5 survival:cox cox-nloglik
+#> 6:          6          4.883471      13       0.8              0.8                5           0.1         5 survival:cox cox-nloglik
 ```
 
 ### Bayesian Optimization
@@ -268,21 +244,22 @@ tuner$set_data(
 tuner_results_bayesian <- tuner$execute(k = 3)
 #> 
 #> Registering parallel backend using 4 cores.
+
 head(tuner_results_bayesian)
-#>    Epoch setting_id subsample colsample_bytree min_child_weight learning_rate max_depth gpUtility acqOptimum inBounds Elapsed
-#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   1.764
-#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   1.783
-#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   1.813
-#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   1.744
-#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   0.821
-#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   0.823
-#>        Score metric_optim_mean nrounds errorMessage    objective eval_metric
-#> 1: -4.846726          4.846726      27           NA survival:cox cox-nloglik
-#> 2: -4.879522          4.879522      10           NA survival:cox cox-nloglik
-#> 3: -4.856719          4.856719      45           NA survival:cox cox-nloglik
-#> 4: -4.863880          4.863880       8           NA survival:cox cox-nloglik
-#> 5: -4.885347          4.885347       8           NA survival:cox cox-nloglik
-#> 6: -4.871882          4.871882      10           NA survival:cox cox-nloglik
+#>    Epoch setting_id subsample colsample_bytree min_child_weight learning_rate max_depth gpUtility acqOptimum inBounds Elapsed     Score metric_optim_mean nrounds errorMessage
+#> 1:     0          1       0.6              0.8                5           0.2         1        NA      FALSE     TRUE   1.792 -4.867594          4.867594      22           NA
+#> 2:     0          2       1.0              0.8                5           0.1         5        NA      FALSE     TRUE   1.826 -4.901912          4.901912      12           NA
+#> 3:     0          3       0.8              0.8                5           0.1         1        NA      FALSE     TRUE   1.833 -4.874152          4.874152      48           NA
+#> 4:     0          4       0.6              0.8                5           0.2         5        NA      FALSE     TRUE   1.836 -4.870687          4.870687       5           NA
+#> 5:     0          5       1.0              0.8                1           0.1         5        NA      FALSE     TRUE   0.813 -4.883240          4.883240      14           NA
+#> 6:     0          6       0.8              0.8                5           0.1         5        NA      FALSE     TRUE   0.861 -4.895220          4.895220      13           NA
+#>       objective eval_metric
+#> 1: survival:cox cox-nloglik
+#> 2: survival:cox cox-nloglik
+#> 3: survival:cox cox-nloglik
+#> 4: survival:cox cox-nloglik
+#> 5: survival:cox cox-nloglik
+#> 6: survival:cox cox-nloglik
 ```
 
 ## k-Fold Cross Validation
@@ -316,11 +293,12 @@ validator_results <- validator$execute()
 #> CV fold: Fold2
 #> 
 #> CV fold: Fold3
+
 head(validator_results)
 #>     fold performance subsample colsample_bytree min_child_weight learning_rate max_depth nrounds    objective eval_metric
-#> 1: Fold1   0.6165525       0.6              0.8                5           0.2         1      27 survival:cox cox-nloglik
-#> 2: Fold2   0.6588747       0.6              0.8                5           0.2         1      27 survival:cox cox-nloglik
-#> 3: Fold3   0.6643907       0.6              0.8                5           0.2         1      27 survival:cox cox-nloglik
+#> 1: Fold1   0.6433838 0.3015909        0.5804647                1           0.2         1      27 survival:cox cox-nloglik
+#> 2: Fold2   0.6979611 0.3015909        0.5804647                1           0.2         1      27 survival:cox cox-nloglik
+#> 3: Fold3   0.6536441 0.3015909        0.5804647                1           0.2         1      27 survival:cox cox-nloglik
 ```
 
 ## Nested Cross Validation
@@ -358,31 +336,34 @@ validator_results <- validator$execute()
 #> 
 #> CV fold: Fold1
 #> 
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [==============================================================================================================>----------------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================================================================>--------------] 9/10 ( 90%)
+#> Parameter settings [==========================================================================================================================================] 10/10 (100%)                                                                                                                                                                             
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [=================================================================================================>-------------------------------------------------] 2/3 ( 67%)
 #> 
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> Parameter settings [=====================================================================>---------------------------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [==================================================================================>--------------------------------------------------------] 6/10 ( 60%)
+#> Parameter settings [================================================================================================>------------------------------------------] 7/10 ( 70%)
+#> Parameter settings [==============================================================================================================>----------------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================================================================>--------------] 9/10 ( 90%)
+#> Parameter settings [==========================================================================================================================================] 10/10 (100%)                                                                                                                                                                             
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
-#> Parameter settings [===================================>------------------------------------------------------] 4/10 ( 40%)
-#> Parameter settings [============================================>---------------------------------------------] 5/10 ( 50%)
-#> Parameter settings [=====================================================>------------------------------------] 6/10 ( 60%)
-#> Parameter settings [==============================================================>---------------------------] 7/10 ( 70%)
-#> Parameter settings [=======================================================================>------------------] 8/10 ( 80%)
-#> Parameter settings [================================================================================>---------] 9/10 ( 90%)
-#> Parameter settings [=========================================================================================] 10/10 (100%)                                                                                                                            
+#> CV progress [===================================================================================================================================================] 3/3 (100%)
+#>                                                                                                                                                                              
+#> Parameter settings [=======================================================>-----------------------------------------------------------------------------------] 4/10 ( 40%)
+#> Parameter settings [=====================================================================>---------------------------------------------------------------------] 5/10 ( 50%)
+#> Parameter settings [==================================================================================>--------------------------------------------------------] 6/10 ( 60%)
+#> Parameter settings [================================================================================================>------------------------------------------] 7/10 ( 70%)
+#> Parameter settings [==============================================================================================================>----------------------------] 8/10 ( 80%)
+#> Parameter settings [============================================================================================================================>--------------] 9/10 ( 90%)
+#> Parameter settings [==========================================================================================================================================] 10/10 (100%)                                                                                                                                                                             
+
 head(validator_results)
 #>     fold performance nrounds subsample colsample_bytree min_child_weight learning_rate max_depth    objective eval_metric
-#> 1: Fold1   0.6175555      53       0.8              0.8                5           0.1         1 survival:cox cox-nloglik
-#> 2: Fold2   0.6273945       5       0.6              0.8                5           0.2         5 survival:cox cox-nloglik
-#> 3: Fold3   0.6438093       9       0.6              0.8                5           0.2         5 survival:cox cox-nloglik
+#> 1: Fold1   0.6355074      47       0.6              1.0                1           0.2         1 survival:cox cox-nloglik
+#> 2: Fold2   0.6699094      13       0.8              0.8                5           0.1         5 survival:cox cox-nloglik
+#> 3: Fold3   0.6832026      20       0.6              0.8                5           0.2         1 survival:cox cox-nloglik
 ```
 
 ### Inner Bayesian Optimization
@@ -425,19 +406,20 @@ validator_results <- validator$execute()
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold2
-#> CV progress [================================================================>---------------------------------] 2/3 ( 67%)
+#> CV progress [=================================================================================================>-------------------------------------------------] 2/3 ( 67%)
 #> 
 #> Registering parallel backend using 4 cores.
 #> 
 #> CV fold: Fold3
-#> CV progress [==================================================================================================] 3/3 (100%)
-#>                                                                                                                             
+#> CV progress [===================================================================================================================================================] 3/3 (100%)
+#>                                                                                                                                                                              
 #> Registering parallel backend using 4 cores.
+
 head(validator_results)
 #>     fold performance subsample colsample_bytree min_child_weight learning_rate max_depth nrounds    objective eval_metric
-#> 1: Fold1   0.6333610 0.6000000        0.8000000                5     0.2000000         1      30 survival:cox cox-nloglik
-#> 2: Fold2   0.6366376 0.5806477        0.5398556                8     0.1122206         4      17 survival:cox cox-nloglik
-#> 3: Fold3   0.6729744 0.6000000        0.8000000                5     0.2000000         1      14 survival:cox cox-nloglik
+#> 1: Fold1   0.6420432 0.6394793        0.9881643                4     0.1268116         1      53 survival:cox cox-nloglik
+#> 2: Fold2   0.6563499 1.0000000        1.0000000                5     0.1000000         5      11 survival:cox cox-nloglik
+#> 3: Fold3   0.6573680 0.7495501        0.4383327                7     0.1000000         5      20 survival:cox cox-nloglik
 ```
 
 ## Holdout Test Dataset Performance
@@ -461,7 +443,7 @@ perf_xgboost <- mlexperiments::performance(
 )
 perf_xgboost
 #>    model performance
-#> 1: Fold1   0.6628752
-#> 2: Fold2   0.6398643
-#> 3: Fold3   0.6514635
+#> 1: Fold1   0.6384856
+#> 2: Fold2   0.6118066
+#> 3: Fold3   0.6356952
 ```
